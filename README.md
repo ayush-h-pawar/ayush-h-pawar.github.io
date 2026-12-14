@@ -53,6 +53,6 @@ Revised copy and larger body text; plain Resume labels; Bharat Forge Limited, Pu
 
 ## Live website
 
-https://ayush-h-pawar.github.io/ayush-portfolio/
+https://ayush-h-pawar.github.io/
 
 Portrait presentation uses a background-extracted version of the supplied portrait, integrated with decorative CSS rings and a soft bottom fade. The original portrait remains included.
