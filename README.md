@@ -56,3 +56,13 @@ Revised copy and larger body text; plain Resume labels; Bharat Forge Limited, Pu
 https://ayush-h-pawar.github.io/
 
 Portrait presentation uses a background-extracted version of the supplied portrait, integrated with decorative CSS rings and a soft bottom fade. The original portrait remains included.
+
+## Update your resume without editing code
+
+Open https://ayush-h-pawar.github.io/manage.html. Choose your updated PDF, download the correctly named copy, then follow the GitHub upload link and commit it to main. It replaces `docs/assets/Ayush-Pawar-Resume.pdf`; all resume buttons keep working. The helper never asks for a token or password. GitHub handles authentication and publishing.
+
+## Automatic public activity statistics
+
+`Refresh stats and publish portfolio` runs on main pushes, manually, and every six hours (at minute 23 UTC). It retrieves public repository counts from GitHub REST, public contributions over the last year from GitHub's contribution summary, and unique accepted problems from LeetCode's profile GraphQL endpoint. Featured projects are counted from the rendered portfolio cards. No private repository data or credentials are sent to visitors.
+
+`docs/stats.json` is a verified fallback. Each deployment refreshes it in the published artifact without adding automated commits to your contribution graph. The last published per-source value is retained if a service fails; dates remain accurate and the interface labels stale values. LeetCode's profile endpoint is not a guaranteed public API and may change. GitHub contributions may lag by up to 24 hours. Schedules can be delayed and GitHub disables scheduled runs after 60 days of repository inactivity; a normal portfolio update or manual workflow run can republish, and disabled schedules can be re-enabled in Actions. No promise of instant synchronization is made.
