@@ -1,10 +1,10 @@
 (() => {
-  const section = document.querySelector('#activity');
+  const section = document.querySelector('#milestones');
   if (!section) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const motionOff = () => reduced.matches || document.documentElement.classList.contains('motion-paused');
   let entered = false;
-  const format = value => value.toLocaleString('en-US');
+  const format = value => value.toLocaleString('en-US') + '+';
   function display(el, value) {
     if (!Number.isSafeInteger(value) || value < 0) return;
     el.dataset.total = value;
@@ -29,8 +29,6 @@
     section.classList.add('stats-entered');
     section.querySelectorAll('[data-total]').forEach(animate);
   }
-  // Count featured projects from the same cards visitors can actually explore.
-  display(section.querySelector('[data-stat="projects"]'), document.querySelectorAll('#projects .project').length);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) { enter(); observer.disconnect(); }
@@ -44,13 +42,7 @@
     ['repositories', 'contributions', 'leetcode'].forEach(key => {
       const item = data[key], el = section.querySelector(`[data-stat="${key}"]`);
       if (!item || !Number.isSafeInteger(item.value) || item.value < 0) return;
-      display(el, item.value);
-      const date = new Date(item.updatedAt);
-      const note = el.closest('.stat-card').querySelector('.stat-date');
-      if (!Number.isNaN(date.getTime())) {
-        note.textContent = `${item.status === 'stale' || Date.now() - date > 86400000 ? 'Last verified' : 'Updated'} ${date.toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'})}`;
-        note.title = date.toLocaleString();
-      }
+      if(item.value > Number(el.dataset.total)) display(el,item.value);
     });
-  }).catch(() => { document.querySelector('#stats-status').textContent = 'Showing the last verified profile snapshot.'; });
+  }).catch(() => {});
 })();
